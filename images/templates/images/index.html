@@ -6,36 +6,269 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>django-images</title>
+        <title>Galactic Image Hosting</title>
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+        
+        <!-- Scripts & Styles -->
         <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" crossorigin="anonymous"></script>
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" crossorigin="anonymous">
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" crossorigin="anonymous"></script>
+        
+        <style>
+            :root {
+                --primary-glow: rgba(0, 212, 255, 0.8);
+                --secondary-glow: rgba(255, 0, 127, 0.8);
+            }
+
+            body {
+                background-color: #050810;
+                background-image: 
+                    radial-gradient(circle at 10% 20%, rgba(30, 20, 80, 0.6) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 40%);
+                color: #e2e8f0;
+                font-family: 'Outfit', sans-serif;
+                min-height: 100vh;
+                margin: 0;
+                position: relative;
+                overflow-x: hidden;
+            }
+
+            /* Animated Starfield */
+            body::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; bottom: 0; right: 0;
+                background: url('https://w.wallhaven.cc/full/2e/wallhaven-2exr9g.jpg') no-repeat center center fixed; 
+                background-size: cover;
+                z-index: -2;
+                opacity: 0.15;
+            }
+            
+            body::after {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; width: 200%; height: 200%;
+                background: transparent url('https://cdn.pixabay.com/photo/2016/01/27/15/25/space-1164579_1280.png') repeat top center;
+                background-size: 800px;
+                z-index: -1;
+                animation: stars 150s linear infinite;
+                opacity: 0.2;
+                pointer-events: none;
+            }
+
+            @keyframes stars {
+                0% { transform: translateY(0); }
+                100% { transform: translateY(-50%); }
+            }
+
+            .container {
+                position: relative;
+                z-index: 10;
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+
+            h3.logo {
+                font-weight: 700;
+                font-size: 2.5rem;
+                text-align: center;
+                margin-bottom: 2.5rem;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+
+            h3.logo a {
+                color: #fff;
+                text-decoration: none;
+                text-shadow: 0 0 15px var(--primary-glow), 0 0 30px var(--primary-glow);
+                transition: 0.3s ease;
+            }
+
+            h3.logo a:hover {
+                text-shadow: 0 0 20px var(--secondary-glow), 0 0 40px var(--secondary-glow);
+                color: #fff;
+            }
+
+            /* Glassmorphism Cards */
+            .card {
+                background: rgba(15, 20, 40, 0.4);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+                margin-bottom: 2rem;
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+                overflow: hidden;
+            }
+
+            .card::before {
+                content: '';
+                position: absolute;
+                top: 0; left: -100%; width: 50%; height: 100%;
+                background: linear-gradient(to right, transparent, rgba(255,255,255,0.05), transparent);
+                transform: skewX(-20deg);
+                animation: shine 6s infinite;
+            }
+            
+            @keyframes shine {
+                0% { left: -100%; }
+                20% { left: 200%; }
+                100% { left: 200%; }
+            }
+
+            .card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 15px 45px rgba(0, 212, 255, 0.15);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+            }
+
+            .card-title {
+                color: #00d4ff;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+                padding-bottom: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            /* Form Elements */
+            .form-control, .custom-file-input {
+                background: rgba(0, 0, 0, 0.3) !important;
+                border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                color: #fff !important;
+                border-radius: 10px;
+                transition: all 0.3s;
+            }
+
+            .form-control:focus {
+                box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.25) !important;
+                border-color: #00d4ff !important;
+                background: rgba(0, 0, 0, 0.5) !important;
+            }
+
+            label {
+                color: #a0aec0;
+                font-weight: 500;
+            }
+
+            /* Sexy Gradient Button */
+            .btn-primary {
+                background: linear-gradient(135deg, #00d4ff, #7f00ff);
+                border: none;
+                border-radius: 10px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                padding: 12px;
+                transition: 0.4s all;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 4px 15px rgba(127, 0, 255, 0.4);
+            }
+
+            .btn-primary:after {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; width: 100%; height: 100%;
+                background: linear-gradient(135deg, #ff007f, #7f00ff);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+                z-index: 1;
+            }
+
+            .btn-primary:hover {
+                box-shadow: 0 8px 25px rgba(255, 0, 127, 0.6);
+                transform: scale(1.03);
+            }
+            .btn-primary:hover:after {
+                opacity: 1;
+            }
+            .btn-primary .btn-text {
+                position: relative;
+                z-index: 2;
+            }
+
+            /* Table Styling */
+            .table {
+                color: #e2e8f0;
+                margin-bottom: 0;
+            }
+            .table a {
+                color: #00d4ff;
+                text-decoration: none;
+                transition: 0.2s;
+            }
+            .table a:hover {
+                color: #ff007f;
+                text-shadow: 0 0 5px rgba(255,0,127,0.5);
+            }
+            .table thead th {
+                border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+                color: #00d4ff;
+                font-weight: 500;
+                text-transform: uppercase;
+                font-size: 0.85rem;
+                letter-spacing: 1px;
+            }
+            .table td, .table th {
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                vertical-align: middle;
+            }
+            .table tbody tr:hover {
+                background-color: rgba(255, 255, 255, 0.03);
+            }
+
+            /* Animations */
+            .fade-in-up {
+                animation: fadeInUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            .delay-1 { animation-delay: 0.1s; }
+            .delay-2 { animation-delay: 0.2s; }
+
+            @keyframes fadeInUp {
+                to { opacity: 1; transform: translateY(0); }
+            }
+        </style>
     </head>
     <body>
         <div class="container">
-            <h3 class="mt-3"><a href="https://github.com/duplxey/django-images">django-images</a></h3>
+            <h3 class="logo fade-in-up"><a href="#">Galactic Images</a></h3>
             <div class="row">
-                <div class="col-12 col-md-8">
-                    <div class="card">
+                <div class="col-12 col-lg-8 fade-in-up delay-1">
+                    <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title">Images</h5>
+                            <h5 class="card-title">Stellar Gallery</h5>
                             {% if images.count == 0 %}
-                                No images have been uploaded yet.
+                                <div class="text-center py-5 text-muted">
+                                    <p style="font-size: 1.2rem;">The void is empty. Upload an image to start your galaxy.</p>
+                                </div>
                             {% else %}
-                                {% render_table image_table %}
+                                <div class="table-responsive">
+                                    {% render_table image_table %}
+                                </div>
                             {% endif %}
                         </div>
                     </div>
                 </div>
-                <div class="col-12 col-md-4">
+                <div class="col-12 col-lg-4 mt-4 mt-lg-0 fade-in-up delay-2">
                     <div class="card">
                         <div class="card-body">
-                            <h5 class="card-title">Upload</h5>
-                            <p class="card-text">Fill out the form and press submit in order to upload a new image.</p>
+                            <h5 class="card-title">Launch Pad</h5>
+                            <p class="card-text text-muted mb-4" style="font-size: 0.9rem;">Prepare your imagery for launch into the cosmos. Choose a file below.</p>
                             <form action="{% url "images-upload" %}" enctype="multipart/form-data" method="post">
                                 {% csrf_token %}
                                 {{ upload_form|crispy }}
-                                <input type="submit" class="btn btn-primary w-100" value="Upload">
+                                <button type="submit" class="btn btn-primary w-100 mt-3">
+                                    <span class="btn-text">Initiate Launch</span>
+                                </button>
                             </form>
                         </div>
                     </div>
